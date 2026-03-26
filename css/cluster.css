@@ -1,0 +1,25 @@
+/* ── Cluster page styles ───────────────────────────────────────────
+   Shared across all three cluster pages.
+   Depends on style.css being loaded first.
+   ───────────────────────────────────────────────────── */
+
+.cluster-page-wrap { max-width: 1200px; margin: 32px auto 60px; padding: 0 32px; }
+
+.breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.82rem; color: var(--gray-400); margin-bottom: 24px; }
+.breadcrumb a { color: var(--gray-600); text-decoration: none; transition: color var(--transition); }
+.breadcrumb a:hover { color: var(--navy); }
+.breadcrumb [aria-current="page"] { color: var(--gray-800); font-weight: 500; }
+.cluster-prefix-bc { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--gray-400); }
+
+.cluster-page-header { border-left: 4px solid var(--navy); padding-left: 18px; margin-bottom: 32px; }
+.cluster-page-prefix { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray-400); margin-bottom: 4px; }
+.cluster-page-title { font-size: 1.9rem; font-weight: 800; color: var(--gray-800); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 8px; }
+.cluster-page-desc { font-size: 0.925rem; color: var(--gray-600); max-width: 640px; }
+
+.cluster-placeholder-body { background: var(--white); border: 1px dashed var(--gray-200); border-radius: var(--radius); padding: 48px 32px; text-align: center; color: var(--gray-600); font-size: 0.925rem; }
+.cluster-placeholder-body strong { color: var(--gray-800); }
+
+@media (max-width: 680px) {
+  .cluster-page-wrap { padding: 0 16px; margin-top: 24px; }
+  .cluster-page-title { font-size: 1.4rem; }
+}
