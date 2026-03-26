@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canadian Information Ecosystem Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-flag">
+        <svg width="28" height="20" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+          <rect width="7" height="20" fill="#D52B1E"/>
+          <rect x="7" width="14" height="20" fill="#fff"/>
+          <rect x="21" width="7" height="20" fill="#D52B1E"/>
+          <polygon points="14,3 15.5,8 20,8 16.5,11 18,16 14,13 10,16 11.5,11 8,8 12.5,8" fill="#D52B1E"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1 class="header-title">Canadian Information Ecosystem Dashboard</h1>
+        <p class="header-subtitle">
+          An interactive dashboard of essential metrics on the health of the
+          information ecosystem&ensp;<span class="badge-prototype">prototype</span>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Nav ── -->
+  <nav class="main-nav" aria-label="Site navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-link active">Home</a>
+    </div>
+  </nav>
+
+  <!-- ── Main ── -->
+  <main>
+
+    <!-- Map Section -->
+    <section class="map-section" aria-labelledby="map-heading">
+      <div class="section-intro">
+        <h2 class="section-title" id="map-heading">Explore by Location</h2>
+        <p class="section-desc">
+          Select a province, territory, city, or region to see relevant data,
+          broken down by dimension.
+        </p>
+      </div>
+
+      <!-- Legend -->
+      <div class="region-legend" role="list" aria-label="Region legend">
+        <span class="legend-pill west"  role="listitem">West</span>
+        <span class="legend-pill east"  role="listitem">East</span>
+        <span class="legend-pill mar"   role="listitem">Maritimes</span>
+        <span class="legend-pill arc"   role="listitem">Arctic</span>
+      </div>
+
+      <!-- Dot-type legend -->
+      <div class="dot-legend">
+        <span class="dot-legend-item"><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#fff" stroke="#374151" stroke-width="1.5"/></svg> Region</span>
+        <span class="dot-legend-item"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#374151"/></svg> Province / Territory</span>
+        <span class="dot-legend-item"><svg width="8"  height="8" ><circle cx="4" cy="4" r="3" fill="#fff" stroke="#374151" stroke-width="1.5"/></svg> City</span>
+      </div>
+
+      <!-- Map canvas -->
+      <div class="map-wrapper">
+        <svg id="canada-map" role="img" aria-label="Interactive map of Canada"></svg>
+
+        <!-- Popup (shown on dot click) -->
+        <div class="map-popup" id="map-popup" hidden role="dialog" aria-modal="true" aria-labelledby="popup-name">
+          <button class="popup-close" id="popup-close" aria-label="Close">&#x2715;</button>
+          <div class="popup-header">
+            <span class="popup-name" id="popup-name"></span>
+            <span class="popup-region-badge" id="popup-region-badge"></span>
+          </div>
+          <p class="popup-instruction">View data by dimension:</p>
+          <nav class="popup-links" aria-label="Dimension links">
+            <a href="#" class="popup-link" id="link-people">
+              <svg class="link-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/></svg>
+              People &amp; Capacity
+            </a>
+            <a href="#" class="popup-link" id="link-tech">
+              <svg class="link-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 5a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm14 1a1 1 0 11-2 0 1 1 0 012 0zM2 13a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zm14 1a1 1 0 11-2 0 1 1 0 012 0z" clip-rule="evenodd"/></svg>
+              Tech &amp; Infrastructure
+            </a>
+            <a href="#" class="popup-link" id="link-media">
+              <svg class="link-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M18 3a1 1 0 00-1.447-.894L8.763 6H5a3 3 0 000 6h.28l1.771 5.316A1 1 0 008 18h1a1 1 0 001-1v-4.382l6.553 3.276A1 1 0 0018 15V3z"/></svg>
+              Media &amp; Content
+            </a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vulnerability Status Section -->
+    <section class="vuln-section" aria-labelledby="vuln-heading">
+      <div class="section-intro">
+        <h2 class="section-title" id="vuln-heading">Vulnerability Status</h2>
+        <p class="section-desc">A living scoreboard based on aggregated measurements of factors in respective clusters. Each factor has a threshold at which it is considered &ldquo;stable&rdquo;. Distance variations from the threshold are presented as the &ldquo;Vulnerability score&rdquo; based on aggregated scoring from all factors in a cluster. These scores provide a quick and efficient way of identifying key vulnerabilities and risks in the information ecosystem.</p>
+      </div>
+
+      <div class="vuln-rating-legend">
+        <span class="vrl-item r-stable">Stable <em>8&ndash;10</em></span>
+        <span class="vrl-item r-moderate">Moderately Vulnerable <em>6&ndash;7</em></span>
+        <span class="vrl-item r-vulnerable">Vulnerable <em>4&ndash;5</em></span>
+        <span class="vrl-item r-atrisk">At Risk <em>1&ndash;3</em></span>
+      </div>
+
+      <div class="vuln-grid">
+        <table class="vuln-table">
+          <thead><tr><th>Cluster</th><th>Score</th><th>Rating</th></tr></thead>
+          <tbody>
+            <tr class="r-stable"><td>Cybersecurity</td><td class="v-score">8</td><td class="v-rating">Stable</td></tr>
+            <tr class="r-vulnerable"><td>Infrastructure sovereignty</td><td class="v-score">4</td><td class="v-rating">Vulnerable</td></tr>
+            <tr class="r-stable"><td>Infrastructure development</td><td class="v-score">9</td><td class="v-rating">Stable</td></tr>
+            <tr class="r-moderate"><td>Gov&rsquo;t cyber-readiness</td><td class="v-score">7</td><td class="v-rating">Moderately Vulnerable</td></tr>
+            <tr class="r-atrisk"><td>Platform concentration</td><td class="v-score">2</td><td class="v-rating">At Risk</td></tr>
+            <tr class="r-moderate"><td>Internet accessibility</td><td class="v-score">6</td><td class="v-rating">Moderately Vulnerable</td></tr>
+            <tr class="r-vulnerable"><td>Data sovereignty</td><td class="v-score">4</td><td class="v-rating">Vulnerable</td></tr>
+          </tbody>
+        </table>
+        <table class="vuln-table">
+          <thead><tr><th>Cluster</th><th>Score</th><th>Rating</th></tr></thead>
+          <tbody>
+            <tr class="r-atrisk"><td>Local news resilience</td><td class="v-score">2</td><td class="v-rating">At Risk</td></tr>
+            <tr class="r-moderate"><td>News ownership concentration</td><td class="v-score">5</td><td class="v-rating">Moderately Vulnerable</td></tr>
+            <tr class="r-moderate"><td>Power grid resilience</td><td class="v-score">7</td><td class="v-rating">Moderately Vulnerable</td></tr>
+            <tr class="r-vulnerable"><td>Arctic information sovereignty</td><td class="v-score">4</td><td class="v-rating">Vulnerable</td></tr>
+            <tr class="r-stable"><td>West information sovereignty</td><td class="v-score">8</td><td class="v-rating">Stable</td></tr>
+            <tr class="r-stable"><td>East information sovereignty</td><td class="v-score">9</td><td class="v-rating">Stable</td></tr>
+            <tr class="r-moderate"><td>Maritime information sovereignty</td><td class="v-score">6</td><td class="v-rating">Moderately Vulnerable</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Dimensions Section -->
+    <section class="dims-section" aria-labelledby="dims-heading">
+      <div class="section-intro">
+        <h2 class="section-title" id="dims-heading">Dimensions</h2>
+        <p class="section-desc">Factors that measure the information ecosystem state are organized by <strong>dimensions.</strong> You can explore and select factors, and their variables, that are relevant to your analysis here:</p>
+      </div>
+      <div class="dims-grid">
+        <div class="dim-card dim-people">
+          <h3 class="dim-title">People and Capacity</h3>
+          <ul class="dim-factors">
+            <li>Demographics</li>
+            <li>Skills</li>
+            <li><span class="dim-more">more&hellip;</span></li>
+          </ul>
+        </div>
+        <div class="dim-card dim-tech">
+          <h3 class="dim-title">Tech and Infrastructure</h3>
+          <ul class="dim-factors">
+            <li>Device ownership</li>
+            <li>Available services</li>
+            <li><span class="dim-more">more&hellip;</span></li>
+          </ul>
+        </div>
+        <div class="dim-card dim-media">
+          <h3 class="dim-title">Media and Content</h3>
+          <ul class="dim-factors">
+            <li>News availability</li>
+            <li>Ownership</li>
+            <li><span class="dim-more">more&hellip;</span></li>
+          </ul>
+        </div>
+        <div class="dim-card dim-conditions">
+          <h3 class="dim-title">Conditions</h3>
+          <ul class="dim-factors">
+            <li>Economic</li>
+            <li>Social</li>
+            <li>Governance</li>
+            <li>Security</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Canadian Information Ecosystem Dashboard &mdash; Prototype</p>
+  </footer>
+
+  <script src="js/map.js"></script>
+</body>
+</html>
