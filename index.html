@@ -8,7 +8,6 @@
 </head>
 <body>
 
-  <!-- ── Header ── -->
   <header class="site-header">
     <div class="header-inner">
       <div class="header-flag">
@@ -29,46 +28,33 @@
     </div>
   </header>
 
-  <!-- ── Nav ── -->
   <nav class="main-nav" aria-label="Site navigation">
     <div class="nav-inner">
       <a href="index.html" class="nav-link active">Home</a>
     </div>
   </nav>
 
-  <!-- ── Main ── -->
   <main>
 
     <!-- Map Section -->
     <section class="map-section" aria-labelledby="map-heading">
       <div class="section-intro">
         <h2 class="section-title" id="map-heading">Explore by Location</h2>
-        <p class="section-desc">
-          Select a province, territory, city, or region to see relevant data,
-          broken down by dimension.
-        </p>
+        <p class="section-desc">Select a province, territory, city, or region to see relevant data, broken down by dimension.</p>
       </div>
-
-      <!-- Legend -->
       <div class="region-legend" role="list" aria-label="Region legend">
-        <span class="legend-pill west"  role="listitem">West</span>
-        <span class="legend-pill east"  role="listitem">East</span>
-        <span class="legend-pill mar"   role="listitem">Maritimes</span>
-        <span class="legend-pill arc"   role="listitem">Arctic</span>
+        <span class="legend-pill west" role="listitem">West</span>
+        <span class="legend-pill east" role="listitem">East</span>
+        <span class="legend-pill mar"  role="listitem">Maritimes</span>
+        <span class="legend-pill arc"  role="listitem">Arctic</span>
       </div>
-
-      <!-- Dot-type legend -->
       <div class="dot-legend">
         <span class="dot-legend-item"><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#fff" stroke="#374151" stroke-width="1.5"/></svg> Region</span>
         <span class="dot-legend-item"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#374151"/></svg> Province / Territory</span>
-        <span class="dot-legend-item"><svg width="8"  height="8" ><circle cx="4" cy="4" r="3" fill="#fff" stroke="#374151" stroke-width="1.5"/></svg> City</span>
+        <span class="dot-legend-item"><svg width="8" height="8"><circle cx="4" cy="4" r="3" fill="#fff" stroke="#374151" stroke-width="1.5"/></svg> City</span>
       </div>
-
-      <!-- Map canvas -->
       <div class="map-wrapper">
         <svg id="canada-map" role="img" aria-label="Interactive map of Canada"></svg>
-
-        <!-- Popup (shown on dot click) -->
         <div class="map-popup" id="map-popup" hidden role="dialog" aria-modal="true" aria-labelledby="popup-name">
           <button class="popup-close" id="popup-close" aria-label="Close">&#x2715;</button>
           <div class="popup-header">
@@ -77,37 +63,26 @@
           </div>
           <p class="popup-instruction">View data by dimension:</p>
           <nav class="popup-links" aria-label="Dimension links">
-            <a href="#" class="popup-link" id="link-people">
-              <svg class="link-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/></svg>
-              People &amp; Capacity
-            </a>
-            <a href="#" class="popup-link" id="link-tech">
-              <svg class="link-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 5a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm14 1a1 1 0 11-2 0 1 1 0 012 0zM2 13a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zm14 1a1 1 0 11-2 0 1 1 0 012 0z" clip-rule="evenodd"/></svg>
-              Tech &amp; Infrastructure
-            </a>
-            <a href="#" class="popup-link" id="link-media">
-              <svg class="link-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M18 3a1 1 0 00-1.447-.894L8.763 6H5a3 3 0 000 6h.28l1.771 5.316A1 1 0 008 18h1a1 1 0 001-1v-4.382l6.553 3.276A1 1 0 0018 15V3z"/></svg>
-              Media &amp; Content
-            </a>
+            <a href="#" class="popup-link"><svg class="link-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/></svg>People &amp; Capacity</a>
+            <a href="#" class="popup-link"><svg class="link-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 5a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm14 1a1 1 0 11-2 0 1 1 0 012 0zM2 13a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zm14 1a1 1 0 11-2 0 1 1 0 012 0z" clip-rule="evenodd"/></svg>Tech &amp; Infrastructure</a>
+            <a href="#" class="popup-link"><svg class="link-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M18 3a1 1 0 00-1.447-.894L8.763 6H5a3 3 0 000 6h.28l1.771 5.316A1 1 0 008 18h1a1 1 0 001-1v-4.382l6.553 3.276A1 1 0 0018 15V3z"/></svg>Media &amp; Content</a>
           </nav>
         </div>
       </div>
     </section>
 
-    <!-- Vulnerability Status Section -->
+    <!-- Vulnerability Status -->
     <section class="vuln-section" aria-labelledby="vuln-heading">
       <div class="section-intro">
         <h2 class="section-title" id="vuln-heading">Vulnerability Status</h2>
         <p class="section-desc">A living scoreboard based on aggregated measurements of factors in respective clusters. Each factor has a threshold at which it is considered &ldquo;stable&rdquo;. Distance variations from the threshold are presented as the &ldquo;Vulnerability score&rdquo; based on aggregated scoring from all factors in a cluster. These scores provide a quick and efficient way of identifying key vulnerabilities and risks in the information ecosystem.</p>
       </div>
-
       <div class="vuln-rating-legend">
         <span class="vrl-item r-stable">Stable <em>8&ndash;10</em></span>
         <span class="vrl-item r-moderate">Moderately Vulnerable <em>6&ndash;7</em></span>
         <span class="vrl-item r-vulnerable">Vulnerable <em>4&ndash;5</em></span>
         <span class="vrl-item r-atrisk">At Risk <em>1&ndash;3</em></span>
       </div>
-
       <div class="vuln-grid">
         <table class="vuln-table">
           <thead><tr><th>Cluster</th><th>Score</th><th>Rating</th></tr></thead>
@@ -136,7 +111,7 @@
       </div>
     </section>
 
-    <!-- Dimensions Section -->
+    <!-- Dimensions -->
     <section class="dims-section" aria-labelledby="dims-heading">
       <div class="section-intro">
         <h2 class="section-title" id="dims-heading">Dimensions</h2>
@@ -145,37 +120,57 @@
       <div class="dims-grid">
         <div class="dim-card dim-people">
           <h3 class="dim-title">People and Capacity</h3>
-          <ul class="dim-factors">
-            <li>Demographics</li>
-            <li>Skills</li>
-            <li><span class="dim-more">more&hellip;</span></li>
-          </ul>
+          <ul class="dim-factors"><li>Demographics</li><li>Skills</li><li><span class="dim-more">more&hellip;</span></li></ul>
         </div>
         <div class="dim-card dim-tech">
           <h3 class="dim-title">Tech and Infrastructure</h3>
-          <ul class="dim-factors">
-            <li>Device ownership</li>
-            <li>Available services</li>
-            <li><span class="dim-more">more&hellip;</span></li>
-          </ul>
+          <ul class="dim-factors"><li>Device ownership</li><li>Available services</li><li><span class="dim-more">more&hellip;</span></li></ul>
         </div>
         <div class="dim-card dim-media">
           <h3 class="dim-title">Media and Content</h3>
-          <ul class="dim-factors">
-            <li>News availability</li>
-            <li>Ownership</li>
-            <li><span class="dim-more">more&hellip;</span></li>
-          </ul>
+          <ul class="dim-factors"><li>News availability</li><li>Ownership</li><li><span class="dim-more">more&hellip;</span></li></ul>
         </div>
         <div class="dim-card dim-conditions">
           <h3 class="dim-title">Conditions</h3>
-          <ul class="dim-factors">
-            <li>Economic</li>
-            <li>Social</li>
-            <li>Governance</li>
-            <li>Security</li>
-          </ul>
+          <ul class="dim-factors"><li>Economic</li><li>Social</li><li>Governance</li><li>Security</li></ul>
         </div>
+      </div>
+    </section>
+
+    <!-- Clusters -->
+    <section class="clusters-section" aria-labelledby="clusters-heading">
+      <div class="clusters-intro">
+        <div>
+          <h2 class="section-title" id="clusters-heading">Clusters</h2>
+          <p class="section-desc">Clusters are compilations of factors that enable comprehensive analysis of specific issues and facets of the information ecosystem. You can build your own, or choose from a pre-constructed list of clusters available in our database below:</p>
+        </div>
+        <a href="#" class="btn-build-cluster">+ Build your own cluster</a>
+      </div>
+      <div class="clusters-grid">
+        <a href="cluster-cybersecurity.html" class="cluster-card cluster-active">
+          <div class="cluster-card-inner">
+            <h3 class="cluster-title">Cybersecurity and Infrastructure</h3>
+            <span class="cluster-arrow">&#x2192;</span>
+          </div>
+        </a>
+        <a href="cluster-arctic-region.html" class="cluster-card cluster-active">
+          <div class="cluster-card-inner">
+            <div><span class="cluster-prefix">Region</span><h3 class="cluster-title">Arctic</h3></div>
+            <span class="cluster-arrow">&#x2192;</span>
+          </div>
+        </a>
+        <a href="cluster-arctic-emergency.html" class="cluster-card cluster-active">
+          <div class="cluster-card-inner">
+            <div><span class="cluster-prefix">Emergency Situation</span><h3 class="cluster-title">Arctic News</h3></div>
+            <span class="cluster-arrow">&#x2192;</span>
+          </div>
+        </a>
+        <div class="cluster-card cluster-placeholder"><div class="cluster-card-inner"><h3 class="cluster-title">Platform Dependency and Content</h3></div></div>
+        <div class="cluster-card cluster-placeholder"><div class="cluster-card-inner"><h3 class="cluster-title">Local News Fragility</h3></div></div>
+        <div class="cluster-card cluster-placeholder"><div class="cluster-card-inner"><h3 class="cluster-title">Digital Access and Equity</h3></div></div>
+        <div class="cluster-card cluster-placeholder"><div class="cluster-card-inner"><h3 class="cluster-title">Media Market Fragility</h3></div></div>
+        <div class="cluster-card cluster-placeholder"><div class="cluster-card-inner"><h3 class="cluster-title">Stress Propagation and Fragility</h3></div></div>
+        <div class="cluster-card cluster-placeholder"><div class="cluster-card-inner"><div><span class="cluster-prefix">City</span><h3 class="cluster-title">Vancouver</h3></div></div></div>
       </div>
     </section>
 
